@@ -1,0 +1,45 @@
+# ============================================================================
+# RG Ratul — requirements.txt
+# ইনস্টল:  pip install -r requirements.txt
+# ============================================================================
+
+# ---------------------------------------------------------------------------
+# ১) সার্ভার (server.py)
+#    কোনো বাইরের প্যাকেজ লাগে না — শুধু Python-এর বিল্ট-ইন লাইব্রেরি।
+#    দরকার: Python 3.8 বা নতুন।   চালানো: python server.py
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# ২) APK বিল্ড টুল (Colab নোটবুক ধাপ ১ নিজে এগুলো ইনস্টল করে — নোটবুকের সাথে মিলিয়ে পিন করা)
+#    নিজের কম্পিউটারে (Linux/WSL) বিল্ড করতে চাইলে এই অংশ দরকার।
+# ---------------------------------------------------------------------------
+buildozer==1.5.0
+cython==0.29.36
+setuptools
+wheel
+virtualenv
+sh<2
+appdirs
+colorama
+jinja2
+build
+toml
+packaging
+Pillow
+
+# ---------------------------------------------------------------------------
+# ৩) অ্যাপের ভেতরের প্যাকেজ (ফোনে) — pip দিয়ে নয়, buildozer.spec-এর requirements লাইন থেকে
+#    python-for-android নিজে ফোনের জন্য বানায়। ZIP-এর buildozer.spec-এ আছে:
+#
+#      python3, kivy==2.3.0, sqlite3, certifi, openssl, pillow, pyjnius, android
+#
+#    (pillow = ভিডিও ফ্রেম ডিকোড/ঘোরানো,  pyjnius = ক্যামেরা/মাইক/স্পিকার,  sqlite3 = চ্যাট ডাটাবেস)
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# ৪) সিস্টেম প্যাকেজ (Ubuntu/Debian; pip নয়, apt দিয়ে — Colab-এ নোটবুক নিজে করে)
+#    sudo apt-get install -y build-essential ccache git zip unzip openjdk-17-jdk python3-pip \
+#      autoconf automake libtool libltdl-dev pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev \
+#      libtinfo6 cmake libffi-dev libssl-dev libsqlite3-dev libbz2-dev liblzma-dev patch lbzip2 wget
+#    Android SDK platform 33 + build-tools 34.0.0, NDK r25b, python-for-android v2024.01.21
+# ---------------------------------------------------------------------------
